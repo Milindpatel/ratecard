@@ -1,0 +1,55 @@
+name: ratecard
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ratecard
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  api:
+    build: .
+    env_file: .env.example
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/ratecard
+    ports:
+      - '3000:3000'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # Scale out with: docker compose up --scale worker=3 (SKIP LOCKED keeps them from colliding)
+  worker:
+    build: .
+    command: ['node', 'apps/api/dist/worker-main.js']
+    env_file: .env.example
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/ratecard
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  # One-shot demo data loader: docker compose run --rm seed
+  seed:
+    build: .
+    command: ['node', 'apps/api/dist/seed.js']
+    env_file: .env.example
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/ratecard
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles: ['tools']
+
+volumes:
+  pgdata:

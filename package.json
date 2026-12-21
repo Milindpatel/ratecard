@@ -1,0 +1,41 @@
+{
+  "name": "ratecard",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Usage-based billing engine: metering, pricing models, proration, credits and immutable invoices",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "npm run build -w @ratecard/core && npm run build -w @ratecard/api && npm run build -w @ratecard/web",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:unit": "npm run test -w @ratecard/core",
+    "test:integration": "npm run test -w @ratecard/api",
+    "db:migrate": "npm run migrate -w @ratecard/api",
+    "seed": "npm run seed -w @ratecard/api",
+    "dev:api": "npm run dev -w @ratecard/api",
+    "dev:worker": "npm run dev:worker -w @ratecard/api",
+    "dev:web": "npm run dev -w @ratecard/web"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

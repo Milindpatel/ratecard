@@ -1,0 +1,27 @@
+{
+  "name": "@ratecard/core",
+  "version": "0.1.0",
+  "description": "Pure, deterministic rating engine: pricing models, billing periods, proration, credits and invoice computation",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "fast-check": "^5.0.1"
+  }
+}
